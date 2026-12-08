@@ -1,0 +1,128 @@
+{
+  "logreg": {
+    "selected_params": {
+      "clf__C": 16.0
+    },
+    "selection_rule": "one-standard-error over 5-fold CV",
+    "argmax_params": {
+      "clf__C": 256.0
+    },
+    "cv_accuracy_mean": 0.906,
+    "cv_accuracy_std": 0.004427188724235731,
+    "cv_accuracy_argmax": 0.908,
+    "cv_grid": [
+      {
+        "params": {
+          "clf__C": 0.5
+        },
+        "mean": 0.8868,
+        "std": 0.005387392690346568
+      },
+      {
+        "params": {
+          "clf__C": 1.0
+        },
+        "mean": 0.8949199999999999,
+        "std": 0.004764199827882956
+      },
+      {
+        "params": {
+          "clf__C": 4.0
+        },
+        "mean": 0.9036,
+        "std": 0.004368981574692199
+      },
+      {
+        "params": {
+          "clf__C": 16.0
+        },
+        "mean": 0.906,
+        "std": 0.004427188724235731
+      },
+      {
+        "params": {
+          "clf__C": 64.0
+        },
+        "mean": 0.90772,
+        "std": 0.004722033460279565
+      },
+      {
+        "params": {
+          "clf__C": 256.0
+        },
+        "mean": 0.908,
+        "std": 0.005061225148123716
+      }
+    ],
+    "n_features": 436550,
+    "fit_seconds": 69.8
+  },
+  "naive_bayes": {
+    "selected_params": {
+      "clf__alpha": 0.3
+    },
+    "selection_rule": "one-standard-error over 5-fold CV",
+    "argmax_params": {
+      "clf__alpha": 0.3
+    },
+    "cv_accuracy_mean": 0.89124,
+    "cv_accuracy_std": 0.005556113749735492,
+    "cv_accuracy_argmax": 0.89124,
+    "cv_grid": [
+      {
+        "params": {
+          "clf__alpha": 0.1
+        },
+        "mean": 0.89032,
+        "std": 0.006271969387680405
+      },
+      {
+        "params": {
+          "clf__alpha": 0.3
+        },
+        "mean": 0.89124,
+        "std": 0.005556113749735492
+      },
+      {
+        "params": {
+          "clf__alpha": 1.0
+        },
+        "mean": 0.88604,
+        "std": 0.0054705027191292045
+      },
+      {
+        "params": {
+          "clf__alpha": 3.0
+        },
+        "mean": 0.87816,
+        "std": 0.006633731981320942
+      }
+    ],
+    "n_features": 436550,
+    "fit_seconds": 31.8
+  },
+  "selected_model": "logreg",
+  "learning_curve": {
+    "sizes": [
+      250,
+      1000,
+      4000,
+      12000,
+      25000
+    ],
+    "logreg": [
+      0.6839739912029068,
+      0.7949836063608519,
+      0.8632487957071726,
+      0.8785,
+      0.8923999676569737
+    ],
+    "naive_bayes": [
+      0.668100975329891,
+      0.795993598388808,
+      0.8702496088789813,
+      0.8720833333333333,
+      0.8843199660311827
+    ]
+  }
+}

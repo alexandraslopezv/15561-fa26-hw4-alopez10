@@ -1,0 +1,289 @@
+{
+  "accuracy_by_star": [
+    {
+      "stars": 1,
+      "n": 5022,
+      "accuracy": 0.9563918757467145
+    },
+    {
+      "stars": 2,
+      "n": 2302,
+      "accuracy": 0.9365768896611643
+    },
+    {
+      "stars": 3,
+      "n": 2541,
+      "accuracy": 0.8929555293191657
+    },
+    {
+      "stars": 4,
+      "n": 2635,
+      "accuracy": 0.796584440227704
+    },
+    {
+      "stars": 7,
+      "n": 2307,
+      "accuracy": 0.8157780667533593
+    },
+    {
+      "stars": 8,
+      "n": 2850,
+      "accuracy": 0.9056140350877193
+    },
+    {
+      "stars": 9,
+      "n": 2344,
+      "accuracy": 0.9261945392491467
+    },
+    {
+      "stars": 10,
+      "n": 4999,
+      "accuracy": 0.9413882776555311
+    }
+  ],
+  "mean_confidence_correct": 0.7902469563923366,
+  "mean_confidence_wrong": 0.396297066732035,
+  "confident_errors_over_90pct": 96,
+  "error_patterns": [
+    {
+      "pattern": "contrastive ('but', 'however', 'although')",
+      "n_matching": 19459,
+      "error_rate_matching": 0.09923428747623207,
+      "error_rate_not_matching": 0.07255008121277748
+    },
+    {
+      "pattern": "explicit comparison to another film",
+      "n_matching": 2464,
+      "error_rate_matching": 0.10308441558441558,
+      "error_rate_not_matching": 0.09225239616613419
+    },
+    {
+      "pattern": "negated praise ('not funny', 'no redeeming')",
+      "n_matching": 1577,
+      "error_rate_matching": 0.0767279644895371,
+      "error_rate_not_matching": 0.09443709174742775
+    },
+    {
+      "pattern": "self-aware 'so bad it's good'",
+      "n_matching": 1160,
+      "error_rate_matching": 0.10948275862068965,
+      "error_rate_not_matching": 0.09253355704697987
+    }
+  ],
+  "most_confident_errors": [
+    {
+      "file": "6170_4.txt",
+      "stars": 4,
+      "label": "negative",
+      "p_positive": 0.9981,
+      "text": "Mickey Rourke hunts Diane Lane in Elmore Leonard's Killshot It is not like Mickey Rourke ever really disappeared. He has had a steady string of appearances before he burst back on the scene. He was memorable in: Domino, Sin City, Man on Fire, Once Upon a Time in Mexico, and Get Carter. But in his powerful dramatic performance in The Wrestler (2008), we see a full blown presentation of the character only hinted at in Get Carter. Whenever we get to know him, Rourke remains a cool, but sleazy, muscle bound slim ball. This is an Elmore Leonard story, and production. Leonard wrote such notable movies as taunt western thriller 3:10 to Yuma, Be Cool, Jackie Brown, Get Shorty, 52 Pick-Up, and Joe Kidd. This means that we get tough guys, some good, some not so good. It also means we get tight, realistic plots with characters doing what is best for them in each situation, weaving complications int"
+    },
+    {
+      "file": "4201_1.txt",
+      "stars": 1,
+      "label": "negative",
+      "p_positive": 0.9976,
+      "text": "This is definitely one of the best Kung fu movies in the history of Cinema. The screenplay is really well done (which is not often the case for this type of movies) and you can see that Chuck (in one of his first role)is a great actor. The final fight with the sherif deputy in the bullring is a masterpiece!"
+    },
+    {
+      "file": "12130_1.txt",
+      "stars": 1,
+      "label": "negative",
+      "p_positive": 0.9976,
+      "text": "This movie was pure genius. John Waters is brilliant. It is hilarious and I am not sick of it even after seeing it about 20 times since I bought it a few months ago. The acting is great, although Ricki Lake could have been better. And Johnny Depp is magnificent. He is such a beautiful man and a very talented actor. And seeing most of Johnny's movies, this is probably my favorite. I give it 9.5/10. Rent it today!"
+    },
+    {
+      "file": "8134_7.txt",
+      "stars": 7,
+      "label": "positive",
+      "p_positive": 0.0027,
+      "text": "This was Laurel and Hardy's last silent film for Roach Studios. However, since the public had a real thirst for \"talkies\", this same short was re-made by the team just a few years later with only a few small plot changes. LAUGHING GRAVY was essentially the same plot except that Stan and Ollie were trying to hide a cute puppy from their grouchy landlord--not a goat like in ANGORA LOVE. This whole goat angle is the worst part of the film. While you could understand the boys wanting to keep a cute little dog (after all, it is snowy outside), why exactly they bring a goat home is just contrived and pointless. According to the plot, the goat followed them home and so they got tired of shooing it away and kept it. Huh?! This just doesn't make any sense--if it had been a giraffe or a cow, would they have done the same thing?! Apart from being an unconvincing plot, the movie itself is pure Laure"
+    },
+    {
+      "file": "3486_1.txt",
+      "stars": 1,
+      "label": "negative",
+      "p_positive": 0.9967,
+      "text": "This film has the language, the style and the attitude down ... plus greats rides from Occy (a world champ) and the great Jerry Lopez. John Philbin as Turtle has the surf pidgin down, and the surfing scenes are still the best ever. A true classic that can be seen many times. Nia Peeples is a babe, and Laird Hamilton shows the early stuff that has made him the world's number one extreme surfer."
+    },
+    {
+      "file": "887_2.txt",
+      "stars": 2,
+      "label": "negative",
+      "p_positive": 0.9952,
+      "text": "In all honesty, I haven't seen this film for many years, but the few times I have tend to make parts of it stick in my memory, as anyone who has seen it will understand. I first saw it as a child at a YMCA Halloween party in the early Sixties, and it scared the hell out of us kids, in a fun way. I remember feeling genuine anxiety about the unknown thing lurking in the maze. I can't risk giving away the ending, except to say that it was surprising, to say the least. I remember vaguely the entire audience of young boys letting out a big scared holler, followed by laughter when the terrible secret was revealed. The ending has been seen by most viewers as one of the greatest unintentionally funny climaxes to a movie in film history, and yet oddly moving, in a way. You have to see it for yourself, which is not easy these days. I don't know if it's available on home video or not, but it would "
+    },
+    {
+      "file": "2795_7.txt",
+      "stars": 7,
+      "label": "positive",
+      "p_positive": 0.006,
+      "text": "**SPOILERS AHEAD** It is really unfortunate that a movie so well produced turns out to be such a disappointment. I thought this was full of (silly) clich\u00e9s and that it basically tried to hard. To the (American) guys out there: how many of you spend your time jumping on your girlfriend's bed and making monkey sounds? To the (married) girls: how many of you have suddenly gone from prudes to nymphos overnight--but not with your husband? To the French: would you really ask about someone being \"\u00e0 la fac\" when you know they don't speak French? Wouldn't you use a more common word like \"universit\u00e9\"? I lived in France for a while and I sort of do know and understand Europe (and I love it), but my (German) roommate and I found this pretty insulting overall. It looked like a movie funded by the European Parliament, and it tried too hard basically. It had all sorts of differences that it tried to ti"
+    },
+    {
+      "file": "5292_3.txt",
+      "stars": 3,
+      "label": "negative",
+      "p_positive": 0.9937,
+      "text": "I enjoyed the beautiful scenery in this movie the first time I saw it when I was 9 . Dunderklumpen is kind of cute for kiddies in a corny way. It reminded me of HRPUFFINSTUFF on sat mornings, Its Swedish backdrops make it easy on the eyes . Don't expect older kids to be interested as the live action/animation is way behind the times and most older kids will get bored.This is definitely an under 10 age set movie and a nice bit of memories for those of us who were little kids in 1974."
+    },
+    {
+      "file": "7098_1.txt",
+      "stars": 1,
+      "label": "negative",
+      "p_positive": 0.9935,
+      "text": "This has to be one of, if not THE greatest Mob/Crime films of all time. Every thing about this movie is great, the acting in this film is of true quality; Master P's acting skills make you actually believe he is Italian! The cinematography is excellent too, probably the best ever. This movie was great; and I have the brain capacity of an earth worm."
+    },
+    {
+      "file": "3794_4.txt",
+      "stars": 4,
+      "label": "negative",
+      "p_positive": 0.9928,
+      "text": "I went to see this 3 nights ago here in Cork, Ireland. It was the world premiere of it, in the tiny cinema in the Triskel Arts Centre as part of the Cork Film Festival. I found \"Strange Fruit\" to be an excellent movie. It is a bit rough around the edges, but for a low-budget movie that is to be expected! In general the acting (particularly from the main lead Kent Faulcon) is wonderful, the cinematography and direction excellent, and the script hugely entertaining and thought-provoking, with some nice set-ups and witty dialogue. The ending was a bit sudden, with no conclusion given to characters and events once the finale came to its gripping end ... but perhaps that's what the filmmakers were going for? It certainly did make the movie more unsettling. I did like the fact that the main character never came to terms with his mother on screen: it leaves you wondering whether or not he ever "
+    },
+    {
+      "file": "11410_7.txt",
+      "stars": 7,
+      "label": "positive",
+      "p_positive": 0.0072,
+      "text": "Simon Wests pg-13 thriller about a babysitter who gets disturbing prank calls while sitting at a mansion is neither original nor exciting enough to be called a good film. Although there are some elements of suspense, good eye candy and decent characters, the film is just another I know what you did last summer, as it falls short of being taken seriously. The performances were alright, but nothing special with this flick, i say skip it, unless you are looking for a mediocre movie, you can find better films than this on lifetime sometimes, okay maybe not lifetime but at least USA or somethin, haha.... 7/10"
+    },
+    {
+      "file": "11653_3.txt",
+      "stars": 3,
+      "label": "negative",
+      "p_positive": 0.9914,
+      "text": "Based on the comments made so far, everyone seems to either hate this movie or love it. I think it would be fair to point out that although this is not a GREAT movie, it has its interesting moments. For one thing, it was filmed on location in Colorado (was it Breckinridge or Telluride? I can't remember, but it is in the credits). The location is absolutely stunning and spectacular. It's beautiful, even to me who lived in Colorado for several years. Next, it has Disney's penchant for wonderful character actors. Harry Morgan has never been in better form than when he plays in a Disney movie. He is literally hysterical. Also, remember the wonderful Mary Wickes? Although she has a \"bit part\" in this movie, she is great, as always. If you don't know who she is, think of the animated Disney version of Hunchback from Notre Dame (she was one of the gargoyles), and she was also the most interesti"
+    },
+    {
+      "file": "2673_9.txt",
+      "stars": 9,
+      "label": "positive",
+      "p_positive": 0.0104,
+      "text": "When the movie first started I thought cheesy. The first ten minutes were really boring. After the slow beginning and some of the soap opera antics, I started liking it. The plot was different than anything I had ever seen. Now, was it a horror? Not really. It shouldn't have been classied as a horror or the producers should have put more money into the movie to make it scary. As it was, the creatures where only there for a short time. I can only assume this was for money reason. The good side was that the movie was very entertaining. It held my interest (after the start) and did make me wonder about creatures from another dimension. It was obvious that this was a first time movie for the director, but there were a couple of highlights. By the end, I was hooked. Too bad Hollywood didn't put more money behind this."
+    },
+    {
+      "file": "5387_8.txt",
+      "stars": 8,
+      "label": "positive",
+      "p_positive": 0.0104,
+      "text": "What is your freaking problem? Do you have nothing better to do than sit on your fat asses and blog about about how you find something in bad taste? Here's an idea:Go outside. That's right: Walk outside your mom's basement that you've been living in for 13 years and GO OUTSIDE. \"But I can't leave! Star Trek is on in 30 minutes and I still haven't married that avatar on World Of Warcraft!\" Oh my God, in that case, stay inside! Alright, I might have gone overboard there. I mean, Star Trek is okay but I don't really watch it that much anymore. Either way, do you really have to write crap about Mind of Mencia. It's A GOOD SHOW. Maybe you're just venting your anger because that girl dumped you on World of Warcraft. Or you're constipated. Try putting fiber in your diet."
+    },
+    {
+      "file": "4990_7.txt",
+      "stars": 7,
+      "label": "positive",
+      "p_positive": 0.0109,
+      "text": "\"Comanche Moon\" had everything going for it. For starters, Simon Wincer's back, a man who's name is synonymous with high-quality TV westerns. Unfortunately, the problems with \"Moon\" are something even the most talented director couldn't solve: A poor script based on a lackluster novel. Forget historical accuracies -- as any reader of the novels can tell you, the biggest travesty in \"Moon\" is that it's not even consistent with information from the original \"Lonesome Dove\" masterpiece. So many wonderful, rich moments in the miniseries and, to an even greater degree, the book, are completely missing in \"Moon.\" Considering the fact that most viewers of \"Moon\" are probably coming with at least some sort of \"Dove\" background, the lack of character-driven and emotional backstory is downright painful. That said, \"Moon\" is one instance where the adapted version could and should have been altered "
+    },
+    {
+      "file": "9528_1.txt",
+      "stars": 1,
+      "label": "negative",
+      "p_positive": 0.9875,
+      "text": "Lois Weber's film \"Hypocrites\" was and still kind of is a very bold and daring film. I enjoyed it and was very impressed by the filming and story of it. The priest sees the hypocrisy of the people in his church and tries to show them the \"naked\" truth. The people are appalled when he reveals the naked statue portraying truth, after failing to lead them to it and the few that did, help along the way. The people do not want to face the truth that they are doing anything wrong, but it shows them putting things before God, going to beach parties acting inappropriate, their materialistic ways, and other things in which the people of our world do that tend to not be morally right. In the end, failing to gain any followers, he must enter into the gates of heaven alone. This film seems to me to be very bold, in the fact that a naked woman is shown throughout it, especially considering the time p"
+    },
+    {
+      "file": "10581_10.txt",
+      "stars": 10,
+      "label": "positive",
+      "p_positive": 0.0127,
+      "text": "Haggard: The Movie is the real life story of Ryan Dunn, and his girlfriend who cheated on him, also with the help from his two friend, 1. A skate boarder who lives for nothing, and, 2. A trying-to-be funny scientist (which doesn't really work) played by Bam Margera and Brandom Dicamillo. The film Haggard The Movie also has a lot of the characters from Jackass, etc, but to say it was written by Bam Margera and Co. this is a very weak attempt, seems to me like it was written when he was bored, or as a project with they did not pay a lot of attention to. The films also stars Bam's girlfriend Jennifer Rivell, who plays Glauren, Ryan's girlfriend who basically cheated on him, again very bad acting by Jennifer, another actor that some people may be interested in is Steve a.k.a Hellboy, played by RakeYohn, which his character does not seem to be with the story, again bad acting, also this chara"
+    },
+    {
+      "file": "5437_8.txt",
+      "stars": 8,
+      "label": "positive",
+      "p_positive": 0.0129,
+      "text": "Actually I'll admit I'm a political junkie, so this resonated with me, but the erratic nature of Ms. Green (yes I know what they did to her), but the ending was such a copout and totally inconsistent with the film itself. Why can't Barry L and crew just left us wondering what he was going to do? Let us debate it. Instead they have this \"oh I'm not worthy\" bullshit ending and it just shows that when the chips were down it's better to leave the table instead of doubling down. Stop the Disney ending and putting a bow on it. Life isn't easy, they should have had the courage to give the main character some backbone. We had to listen to the rhetoric the entire movie... and then it turned sniveling and the stupid, inane behavior by Ms. Green (when the crap was out of her system) just made for a ridiculous near end of the movie that was icing on the cake."
+    },
+    {
+      "file": "3491_7.txt",
+      "stars": 7,
+      "label": "positive",
+      "p_positive": 0.013,
+      "text": "No real plot, no character development, no Scorcese-level direction, but seriously, were you really expecting any of this? The only thing that matters is that this flick is absolutely hilarious, nearly on the same level as Borat. Sure, the ending drags a bit, but if Borat's cameo didn't crack you up, you must be the worst batty boy in the history of batty boys. Sacha Baron Cohen is possibly the greatest comedian ALIVE, and here he gets more laughs than Jude Law on a nude beach. I dare you not to laugh. If you can pull the ten-foot pole out of your behind for an hour and a half and just enjoy some well timed and extremely stupid jokes in a stupid story about a stupid character, see this stupid movie. You'll be glad you did. Keep it real!"
+    },
+    {
+      "file": "6275_9.txt",
+      "stars": 9,
+      "label": "positive",
+      "p_positive": 0.0139,
+      "text": "Miles O'Keeffe once again assumes the role of the mighty Ator in this the first sequel to the original film. What can I say? - This pretty much represents B-Movie Nirvana! The plot is ludicrous, the script is terrible, the acting is hammy throughout, the special effects....well let's not even go there! - all in all this movie is a veritable delight! Highlights of the film include Ator and Thong (his mute companion, not his undergarments) being attacked by invisible assailants in a cave (certainly saved on the fx budget there!), Ator battling what has to be the most unconvincing giant snake ever committed to celluloid, and of course, the infamous hangliding scene! There's one question I have though......at the end of the movie we see a huge atomic explosion when Ator supposedly destroys the Geometric Nucleus (as the narrator tells us)......how in the hell did Ator destroy it and manage ge"
+    },
+    {
+      "file": "346_7.txt",
+      "stars": 7,
+      "label": "positive",
+      "p_positive": 0.0145,
+      "text": "''Meet Sherri..for an evening of Pleasure and Terror!'' Cheap special effects,cheesy lines,yep its the original 1978 Movie ''Nurse Sherri'' Starting Geoffrey Land as Peter Desmond,and Jill Jacobson as Sherri Martin and Directed by Al Adamson. The movie is about an evil ancient spirit that possesses a nurse at a hospital,then she starts killing doctors one by one.The acting was okay but some of the acting was robotic.The storyline was good but the sex scenes were just thrown in there probably to get more views.The directing was bad,And the special effects looked like a drawing,the effects didn't fool anybody.the death scenes were pretty good but the director mixed too many things in there that didn't make any sense like the sex scenes,the nudity,the football player,and many more. Overall Its A Good Movie,But Not The Best. 7 Out Of 10"
+    },
+    {
+      "file": "7227_4.txt",
+      "stars": 4,
+      "label": "negative",
+      "p_positive": 0.9849,
+      "text": "If Daphne Du Maurier had set REBECCA in 1950s San Francisco, it might very well resemble this uptight, highly unusual noir from Robert Wise. Valentina Cortese plays a concentration camp survivor who steals the identity of a dead woman and insinuates herself into the life of Richard Basehart (who happens also to be the guardian of the dead woman's son)...it's absurd and over-the-top but also topflight entertainment. Cortese is terrific, slowly falling apart as she realizes the mistake she's made. Basehart is fine if a bit bland...although the lighting toward the end makes him appear very menacing. Fay Baker makes a very good Mrs. Danvers-like caretaker. Wise is a fine director and he keeps things moving at a pretty brisk clip. He also stages a now classic out of control car crash with Cortese (or at least a stunt Cortese) at the wheel."
+    },
+    {
+      "file": "2504_3.txt",
+      "stars": 3,
+      "label": "negative",
+      "p_positive": 0.9843,
+      "text": "One of a few movies filmed at Coronado High School in Scottsdale, AZ in the late 80's as well as Just One of the Guys, Bill and Ted's Excellent Adventure and Just Perfect (which was a segmented movie played during the Mickey Mouse Club.) Movie is definitely for kids as the previous comments have it pretty right on. Coronado has gone through an overhaul in the past couple of years and many of the buildings seen in this film are now gone. The field where they are playing catch is adjacent to the football field, one of the few areas still there. The internal scenes near the lockers I believe were in the old 200 building. Unless it is playing late at night on the Disney channel it may be a very hard to find flick. How they ever made sequels to this is beyond me."
+    },
+    {
+      "file": "7450_4.txt",
+      "stars": 4,
+      "label": "negative",
+      "p_positive": 0.9843,
+      "text": "'Ernest Saves Christmas' is comedian Ernest's Christmas special film. In this film, Ernest has to find a successor to Santa Claus in order for Christmas to continue. Along the way, he meets a young girl who is a thief and who ends up stealing something very important of Santa's (I won't tell you what that is; you'll just have to watch the film for yourself). Like most Ernest films, there is a lot of slapstick humor involved. This film is probably one of Ernest's best films. It's funny, and it has some important lessons to learn regarding friendship and family and not being afraid to show love. It's not the best Christmas film around, but it is a good one to get you in the Christmas spirit. It's a little bit sad that the film is a little dated now."
+    },
+    {
+      "file": "11165_4.txt",
+      "stars": 4,
+      "label": "negative",
+      "p_positive": 0.9842,
+      "text": "I have recently found this film on one of my husband's VHS tapes (the blank variety which he uses to record stuff from the telly). The film looks as if it was last shown in the eighties and I don't remember having seen it since. It has not (to my knowledge) been released on DVD or VHS although I shall browse around for a copy. The film tells the story of three young people: two girls, one on the edge of puberty and the other much younger, and a young boy who go to live with their mother's brother and his young, mute Irish wife. His wife also has two brothers who live with them. The children's uncle is an unpleasant control freak who forces his young wife to wear a silver collar whilst she watches a marionette show put on by him and her brothers in his toyshop. The eldest girl and one of the Irishmen (the younger) develop a love for each other whilst they live in the same house. The girl "
+    },
+    {
+      "file": "8776_4.txt",
+      "stars": 4,
+      "label": "negative",
+      "p_positive": 0.9829,
+      "text": "I loved this movie when it first came out(but i was just 12 years old then - and I had forgotten this film existed until one day I found a used copy for sale at a gas station. I bought it and I couldn't wait to watch this film that had I loved as a kid, and then as I saw this film again many years later,it hit me.... Why in the world did I like this film as a Kid, watching it again as an adult I realized that this film is terrible. The saddest part about this film is that they had everything in place to make the greatest western ever and they blew it!!! the costumes are perfect,good actors, there are 2 music scores the orchestrail score is wonderful, and keeps with the classic spirit of the old timey Lone Ranger alive, the second score is a series of songs by country music artest like Merle Haggerd, and The Statler Brothers and those songs like \"The Man in the Mask\" are so bad that they "
+    },
+    {
+      "file": "2654_7.txt",
+      "stars": 7,
+      "label": "positive",
+      "p_positive": 0.0178,
+      "text": "\"2001: A Space Odyssey\" is set in 2001 and the main character is HAL. A computer. That's right, a computer who talks and thinks entirely on its own. This was made in 1968 and to think by 2001 it would be conceivable that computers would talk is a joke. If this was in 3064, a talking computer that had emotions and made its own decisions would be considered just as moronic as this. There is nothing in this film that provokes any kind of emotion. It provokes two reactions and one is called: sleep. It starts with nothing, but a pitch black shot for well over two minutes. Then, the first shot we see that has some kind of lighting is \"The Dawn of Man\" sequence. So, if it's in chronological order, the blackness prior to this, is the birth of the world? During \"The Dawn of Man\" sequence out of no where, a huge monolith comes from out of the ground, from the sky, we'll never know where it comes f"
+    },
+    {
+      "file": "9756_4.txt",
+      "stars": 4,
+      "label": "negative",
+      "p_positive": 0.9817,
+      "text": "Going into the movie with the right expectations, I somewhat liked this movie. Like most reviewers who have seen this movie, I fully agree that the plot was razor thin, clich\u00e9d, and I could predict every plot twist from the very beginning of the movie. But, the dancing sequences were VERY well done, and I really enjoyed the fusion of classical and hip-hop dance (both which I enjoy watching). The music/soundtrack of the movie was also very good, which made the \"drama\" scenes more bearable. The leads (Jenna Dewan and Channing Tatum) were OK as actors, but their dancing throughout the movie was impressive and mesmerizing. All in all, a movie worth watching if you like to watch good dance sequences, and this movie is MUCH MUCH MUCH better than \"You Got Served\" in terms of the plot and drama. Then again, that doesn't say much, does it? =P"
+    },
+    {
+      "file": "6637_1.txt",
+      "stars": 1,
+      "label": "negative",
+      "p_positive": 0.98,
+      "text": "Masterpiece. Carrot Top blows the screen away. Never has one movie captured the essence of the human spirit quite like \"Chairman of the Board.\" 10/10... don't miss this instant classic."
+    },
+    {
+      "file": "4788_1.txt",
+      "stars": 1,
+      "label": "negative",
+      "p_positive": 0.9794,
+      "text": "With the plethora of repetitive and derivative sitcoms jamming fall, summer, winter and spring line-ups, it's nice to see a show that sets itself from the lot in more than one area. 'Earl' takes an unusual approach. It's not about the \"daily musings of an eccentric family\" (zzzz..) nor about the other boring stuff you see everywhere in sitcoms. The show is about this small-time white trash thief (Earl) who scratches off a lottery card and scores big time. Right at that moment, 'Karma' took it away from him. Overtime, he learns that that unusual incident was probably because of all the bad things he's been doing, so he sets off on a mission to right every wrong he ever did and he's got all his deeds on a paper. This is a brilliant premise for a sitcom. Thankfully, it landed in the right hands. The execution of the show produces extremely satisfactory results: you get an innovative comedy "
+    }
+  ],
+  "extreme_rating_check": {
+    "confident_errors_extreme_share": 0.26666666666666666,
+    "extreme_base_rate": 0.40084
+  }
+}

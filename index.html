@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading 25,000 Reviews</title>
+<meta name="description" content="An AI/ML system that classifies film-review sentiment, evaluated against a non-AI lexicon baseline on a held-out test set.">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f7f7f9; --border:#e3e3ea;
+  --ink:#16161a; --muted:#5f5f6d; --faint:#8a8a98;
+  --accent:#2b6cb0; --warm:#dd6b20; --alt:#7c5cd6;
+  --ok:#2f7a4d;
+  --maxw:760px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121216; --surface:#1b1b21; --border:#2e2e38;
+    --ink:#ececf1; --muted:#a6a6b4; --faint:#80808f;
+    --accent:#7aa9e0; --warm:#f0914d; --alt:#a98ae8; --ok:#6cc08a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121216; --surface:#1b1b21; --border:#2e2e38;
+  --ink:#ececf1; --muted:#a6a6b4; --faint:#80808f;
+  --accent:#7aa9e0; --warm:#f0914d; --alt:#a98ae8; --ok:#6cc08a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 16px}
+header{padding:72px 0 44px; border-bottom:1px solid var(--border)}
+.eyebrow{
+  font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--faint); font-weight:650; margin:0 0 18px;
+}
+h1{font-size:clamp(30px,6.2vw,46px); line-height:1.12; letter-spacing:-.02em; margin:0 0 18px; font-weight:720}
+.standfirst{font-size:clamp(17px,2.6vw,19px); color:var(--muted); margin:0; max-width:60ch}
+.byline{margin-top:26px; font-size:14px; color:var(--faint)}
+.byline a{color:var(--accent)}
+
+h2{font-size:clamp(21px,3.6vw,26px); letter-spacing:-.01em; margin:60px 0 14px; font-weight:700}
+h3{font-size:17px; margin:34px 0 8px; font-weight:670}
+p{margin:0 0 17px}
+a{color:var(--accent)}
+strong{font-weight:660}
+
+.lede{font-size:17.5px}
+.note{font-size:14.5px; color:var(--muted)}
+
+figure{margin:30px 0; padding:0}
+figure img{width:100%; height:auto; display:block; border:1px solid var(--border); border-radius:10px; background:#fff}
+figcaption{font-size:13.5px; color:var(--muted); margin-top:11px; line-height:1.55}
+
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:30px 0}
+.kpi{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px 14px}
+.kpi .v{font-size:27px; font-weight:710; letter-spacing:-.02em; line-height:1.1}
+.kpi .l{font-size:12.5px; color:var(--muted); margin-top:5px; line-height:1.45}
+.kpi.win .v{color:var(--ok)}
+
+table{width:100%; border-collapse:collapse; margin:22px 0; font-size:14.5px; display:block; overflow-x:auto}
+th,td{padding:9px 11px; text-align:right; border-bottom:1px solid var(--border); white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--faint); font-weight:650}
+tbody tr.best{background:var(--surface)}
+tbody tr.best td{font-weight:650}
+
+blockquote{
+  margin:22px 0; padding:14px 18px; background:var(--surface);
+  border-left:3px solid var(--border); border-radius:0 8px 8px 0;
+  font-size:14.5px; color:var(--muted);
+}
+blockquote p{margin:0 0 9px}
+blockquote p:last-child{margin:0}
+.verdict{border-left-color:var(--ok)}
+.caution{border-left-color:var(--warm)}
+
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9em; background:var(--surface); padding:1.5px 5px; border-radius:4px; border:1px solid var(--border)}
+pre{background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:14px; overflow-x:auto; font-size:13px; line-height:1.55}
+pre code{background:none; border:none; padding:0}
+
+ul,ol{margin:0 0 17px; padding-left:22px}
+li{margin-bottom:7px}
+
+.fail{border:1px solid var(--border); border-radius:10px; padding:15px 17px; margin:16px 0; background:var(--surface)}
+.fail .tag{font-size:11.5px; letter-spacing:.07em; text-transform:uppercase; font-weight:660; color:var(--warm)}
+.fail .q{font-size:14.5px; font-style:italic; color:var(--ink); margin:8px 0}
+.fail .why{font-size:13.5px; color:var(--muted); margin:0}
+
+footer{margin:70px 0 60px; padding-top:26px; border-top:1px solid var(--border); font-size:14px; color:var(--muted)}
+hr{border:none; border-top:1px solid var(--border); margin:48px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">15.561 Digital Revolution &middot; Homework 4</p>
+  <h1>Reading 25,000 reviews without reading them</h1>
+  <p class="standfirst">
+    I built a machine-learning classifier that judges whether a film review is positive
+    or negative, and tested whether it actually beats the obvious non-AI alternative:
+    counting positive and negative words from a dictionary. It does &mdash; by nearly
+    17 percentage points on 25,000 reviews it had never seen.
+  </p>
+  <p class="byline">
+    Alexandra Lopez &middot; Fall 2026 &middot;
+    <a href="https://github.com/alexandraslopezv/15561-fa26-hw4-alopez10">Source code and data on GitHub</a>
+  </p>
+</header>
+
+<h2>The problem</h2>
+
+<p class="lede">
+  Imagine you run the customer-experience team for a streaming service. Every week
+  tens of thousands of free-text reviews arrive. You want to know which titles are
+  landing badly, which are beloved, and which complaints are trending &mdash; this week,
+  not next quarter. Nobody is going to read them all.
+</p>
+
+<p>
+  The concrete task is <strong>polarity classification</strong>: given the text of one
+  review, decide whether the person who wrote it liked the film or did not. The input
+  is a single English review as a string. The output is a label (<code>positive</code>
+  or <code>negative</code>) together with a probability, which turns out to matter a
+  great deal &mdash; more on that below.
+</p>
+
+<h3>Why this needs machine learning</h3>
+
+<p>
+  It is worth being honest that this problem <em>can</em> be attacked without AI, and
+  the non-AI version is not stupid. You take a published list of positive words and a
+  list of negative words, count how many of each appear, and go with whichever is
+  larger. That is a real system, it is interpretable, it needs no training data, and it
+  runs instantly. I built it, and it is the baseline I measure against throughout.
+</p>
+
+<p>
+  The reason it is not good enough is that sentiment in natural language is not a
+  function of which words are present. It depends on how they are arranged:
+</p>
+
+<ul>
+  <li><strong>Negation flips meaning.</strong> &ldquo;Not good&rdquo; contains the word
+    <em>good</em>. So does &ldquo;no redeeming qualities whatsoever.&rdquo;</li>
+  <li><strong>Reviewers describe plots.</strong> A rave review of a war film is full of
+    the words <em>brutal</em>, <em>horrifying</em> and <em>devastating</em>, none of
+    which describe the reviewer's opinion.</li>
+  <li><strong>Praise and criticism coexist.</strong> Most real reviews concede something
+    to the other side. The verdict is in how the concession is weighted, which is a
+    matter of structure, not vocabulary.</li>
+</ul>
+
+<p>
+  Writing a rule for each of these, and for the thousands of cases nobody anticipates,
+  is exactly the kind of problem where hand-written rules stop scaling and learning
+  from examples starts to win. The system should infer from labelled data how much each
+  phrase actually predicts the verdict, rather than having a person assert it in
+  advance.
+</p>
+
+<h2>The data</h2>
+
+<p>
+  I used the <strong>Large Movie Review Dataset</strong> from Stanford
+  (<a href="https://ai.stanford.edu/~amaas/data/sentiment/">ai.stanford.edu/~amaas/data/sentiment</a>),
+  introduced by Maas et al. at ACL 2011. It contains 50,000 IMDB reviews split evenly
+  into a 25,000-review training half and a 25,000-review test half, each exactly 50%
+  positive and 50% negative.
+</p>
+
+<p>
+  Two properties of this dataset shaped the whole project, and both are easy to miss:
+</p>
+
+<p>
+  <strong>The labels come from star ratings, not from anyone's reading of the text.</strong>
+  Each file is named <code>&lt;id&gt;_&lt;stars&gt;.txt</code>. Reviews rated 1&ndash;4
+  stars were filed as negative, 7&ndash;10 as positive, and the neutral 5&ndash;6 band
+  was thrown away by the dataset's authors. So the label is a <em>proxy</em> for the
+  sentiment of the text. When a reviewer writes a rave and then clicks one star, the
+  example is simply unlearnable. I found exactly such cases, and they matter for how I
+  interpret the error rate later.
+</p>
+
+<p>
+  <strong>No film appears in both halves.</strong> The authors built the split that way,
+  which forecloses the most embarrassing kind of leakage &mdash; a model that recognises
+  a film's title rather than learning anything about sentiment. I kept the official split
+  rather than pooling and re-splitting, so this protection survives.
+</p>
+
+<blockquote>
+  <p><strong>How the data was used.</strong> Every modelling decision &mdash; which model,
+  which hyper-parameters, and the tuning of the non-AI baseline &mdash; was made using
+  only the 25,000-review training half, with 5-fold cross-validation inside it. The test
+  half was loaded exactly once, by one script, after all of those decisions were frozen.
+  Every number in the comparison table below is from that single run.</p>
+</blockquote>
+
+<h2>What I built</h2>
+
+<p>
+  All three systems take the same input and produce the same kind of output, so the
+  comparison is apples to apples.
+</p>
+
+<h3>The non-AI baseline: a lexicon rule</h3>
+
+<p>
+  Using the Hu &amp; Liu opinion lexicon (2,006 positive and 4,783 negative English words,
+  from their 2004 KDD paper), the rule counts opinion words and predicts whichever side
+  wins. I gave this baseline two advantages so the comparison would be a fair fight
+  rather than a straw man: a <strong>negation window</strong> that flips the polarity of
+  any opinion word within three tokens of a negator, and a decision threshold
+  <strong>tuned on the training half</strong>. Both improved it. It is the strongest
+  honest version of &ldquo;just count the words.&rdquo;
+</p>
+
+<h3>The learned models</h3>
+
+<p>
+  Both learned models read the same features: TF-IDF weighted word unigrams and bigrams,
+  dropping anything that appears in fewer than two documents, which leaves
+  <strong>436,550 features</strong>. Bigrams are not optional here &mdash; they are what
+  let <code>not funny</code> be a different piece of evidence from <code>funny</code>.
+</p>
+
+<p>
+  I compared <strong>logistic regression</strong> against <strong>multinomial naive
+  Bayes</strong> on identical features, so the comparison isolates the classifier rather
+  than the representation.
+</p>
+
+<table>
+  <thead>
+    <tr><th>&nbsp;</th><th>Logistic regression</th><th>Naive Bayes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>How it fits</td><td>Maximises likelihood, weights learned jointly</td><td>Closed-form counting</td></tr>
+    <tr><td>Correlated features</td><td>Can discount redundant evidence</td><td>Double-counts it by assumption</td></tr>
+    <tr><td>Probability quality</td><td>Well calibrated</td><td>Pushed toward 0 and 1</td></tr>
+    <tr><td>Fit time (full grid)</td><td>70 s</td><td>32 s</td></tr>
+    <tr><td>Cross-validated accuracy</td><td><strong>90.60%</strong></td><td>89.12%</td></tr>
+  </tbody>
+</table>
+
+<p>
+  The reason naive Bayes is a serious contender and not a throwaway is that its
+  independence assumption &mdash; which is plainly false here, since <code>waste</code>,
+  <code>of time</code> and <code>waste of time</code> are counted as three independent
+  pieces of evidence &mdash; acts as a strong prior. That is a liability when data is
+  plentiful and an asset when it is scarce. I tested that directly rather than asserting it:
+</p>
+
+<figure>
+  <img src="figures/03_learning_curve.png" alt="Cross-validated accuracy against training set size on a log scale. Naive Bayes is slightly ahead at 1,000 and 4,000 reviews; logistic regression pulls ahead at 12,000 and 25,000.">
+  <figcaption>
+    The crossover is real. At 1,000 and 4,000 training reviews naive Bayes is level with
+    or slightly ahead of logistic regression. By 12,000 the ordering has reversed, and at
+    the full 25,000 logistic regression leads by 0.8 points. <strong>The right model
+    depends on how much labelled data you have</strong> &mdash; had I been working with a
+    few thousand hand-labelled reviews rather than 25,000, I should have shipped naive Bayes.
+  </figcaption>
+</figure>
+
+<blockquote>
+  <p><strong>A note on how I picked the regularisation strength.</strong> The raw best
+  cross-validation score sat at <code>C = 256</code>, the largest value in my grid &mdash;
+  which usually means the grid stopped too early rather than that 256 is optimal. Widening
+  it just moved the problem. The accuracy curve is genuinely flat above <code>C = 16</code>
+  (90.60% vs 90.80%, well inside fold-to-fold noise), so I applied the
+  <strong>one-standard-error rule</strong>: take the simplest model whose score is
+  statistically indistinguishable from the best. That returns <code>C = 16</code>, safely
+  inside the grid. Chasing the arg-max here would have been fitting noise.</p>
+</blockquote>
+
+<h2>Results on the held-out test set</h2>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">73.9%</div><div class="l">Lexicon rule<br>(non-AI baseline)</div></div>
+  <div class="kpi"><div class="v">87.2%</div><div class="l">Naive Bayes<br>(alternative)</div></div>
+  <div class="kpi win"><div class="v">90.7%</div><div class="l">Logistic regression<br>(selected)</div></div>
+  <div class="kpi"><div class="v">+16.8</div><div class="l">Points gained<br>over the non-AI rule</div></div>
+</div>
+
+<figure>
+  <img src="figures/01_headline_accuracy.png" alt="Bar chart of test accuracy: lexicon rule 73.9 percent, naive Bayes 87.2 percent, logistic regression 90.7 percent, against a 50 percent chance line.">
+  <figcaption>
+    Accuracy on the 25,000 held-out reviews. Because the test set is exactly balanced,
+    chance is 50% and accuracy is not being inflated by a dominant class &mdash; which is
+    the usual reason accuracy is a misleading headline metric.
+  </figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr><th>System</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>Brier</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Lexicon rule (non-AI)</td><td>73.85%</td><td>0.774</td><td>0.674</td><td>0.721</td><td>0.804</td><td>&mdash;</td></tr>
+    <tr><td>Naive Bayes</td><td>87.23%</td><td>0.897</td><td>0.842</td><td>0.868</td><td>0.947</td><td>0.097</td></tr>
+    <tr class="best"><td>Logistic regression</td><td>90.67%</td><td>0.906</td><td>0.907</td><td>0.907</td><td>0.967</td><td>0.071</td></tr>
+  </tbody>
+</table>
+
+<p class="note">
+  Precision, recall and F1 are for the positive class. I report all of them rather than
+  accuracy alone because they expose <em>asymmetric</em> failure. The lexicon rule's
+  numbers show exactly that: precision 0.774 against recall 0.674 means it systematically
+  misses positive reviews. Logistic regression's precision and recall are balanced to
+  within 0.001, so it is not buying accuracy by favouring one class.
+</p>
+
+<h3>Is the gap real, or is it noise?</h3>
+
+<p>
+  A 3.4-point gap over naive Bayes could in principle be luck. Since all systems were
+  evaluated on the same 25,000 reviews, the right test is <strong>McNemar's test</strong>
+  on the cases where the two systems disagree:
+</p>
+
+<ul>
+  <li><strong>vs. the lexicon rule:</strong> logistic regression is right where the rule
+    is wrong 5,275 times; the reverse happens 1,071 times. <em>p</em> &lt; 10<sup>&minus;300</sup>.</li>
+  <li><strong>vs. naive Bayes:</strong> 1,596 against 736. &chi;&sup2; = 316,
+    <em>p</em> &asymp; 9&nbsp;&times;&nbsp;10<sup>&minus;71</sup>.</li>
+</ul>
+
+<p>
+  Both gaps are far beyond sampling noise. Separately, cross-validated accuracy (90.60%)
+  and test accuracy (90.67%) agree to within 0.07 points, which is the clearest available
+  evidence that the model-selection process did not quietly overfit.
+</p>
+
+<figure>
+  <img src="figures/02_roc_curves.png" alt="ROC curves. Logistic regression AUC 0.967, naive Bayes 0.947, lexicon rule 0.804.">
+  <figcaption>
+    ROC-AUC measures ranking quality independent of where the decision threshold sits, so
+    it answers a different question from accuracy: given one positive and one negative
+    review at random, how often does the system score the positive one higher? For
+    logistic regression, 96.7% of the time.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="figures/04_confusion_matrix.png" alt="Confusion matrix: 11,327 true negatives, 1,173 false positives, 1,160 false negatives, 11,340 true positives.">
+  <figcaption>
+    Errors are almost perfectly symmetric &mdash; 1,173 negative reviews called positive
+    against 1,160 positive reviews called negative. There is no hidden bias toward either
+    verdict.
+  </figcaption>
+</figure>
+
+<h2>The result I did not expect</h2>
+
+<p>
+  The most operationally useful finding was not the headline accuracy. It is that the
+  model <strong>knows when it is unsure</strong>. Average confidence on reviews it gets
+  right is 0.79; on reviews it gets wrong it is 0.40. Only 96 of 25,000 reviews
+  (<strong>0.38%</strong>) are confident errors above 0.90.
+</p>
+
+<p>
+  That gap is exploitable. The system does not have to answer every review. If it routes
+  its least confident cases to a human instead:
+</p>
+
+<figure>
+  <img src="figures/06_confidence_coverage.png" alt="Accuracy rises from 90.7 percent at full coverage to 96.3 percent when the model answers only its most confident 80 percent of reviews.">
+  <figcaption>
+    Handing the least-confident 20% of reviews to a person lifts accuracy on the remaining
+    80% from 90.7% to <strong>96.3%</strong>. For the streaming-service scenario, that is
+    the difference between a system nobody trusts and one that absorbs four-fifths of the
+    workload at near-human quality. This is the practical reason I chose logistic
+    regression over a model that only emits a label: a well-calibrated probability
+    (Brier 0.071) is what makes the trade-off possible.
+  </figcaption>
+</figure>
+
+<h2>Where it still fails</h2>
+
+<p>
+  Accuracy by the reviewer's own star rating turned out to be the most revealing slice,
+  and it reframes what the 9.3% error rate actually is:
+</p>
+
+<figure>
+  <img src="figures/07_accuracy_by_star.png" alt="Accuracy by star rating: 96 percent at 1 star, falling to 80 percent at 4 stars, 82 percent at 7 stars, rising to 94 percent at 10 stars.">
+  <figcaption>
+    A clean U-shape. The model is 96% accurate on 1-star reviews and 94% on 10-star
+    reviews, but only <strong>80% on 4-star and 82% on 7-star</strong> reviews &mdash;
+    precisely the lukewarm reviews sitting against the 5&ndash;6 star gap the dataset
+    excluded. The errors concentrate where the <em>label itself</em> is weakest, not
+    randomly.
+  </figcaption>
+</figure>
+
+<p>
+  This is the single most important caveat on the headline number. A 4-star review often
+  reads as mildly positive prose, and it is filed as negative because of where the
+  dataset drew its line. The model is not failing to read English in those cases; it is
+  failing to guess a threshold that was never in the text.
+</p>
+
+<h3>Reading the actual mistakes</h3>
+
+<div class="fail">
+  <p class="tag">Label noise &mdash; filed negative, rated 1 star</p>
+  <p class="q">&ldquo;This movie was pure genius. John Waters is brilliant. It is hilarious
+    and I am not sick of it even after seeing it about 20 times&hellip; I give it 9.5/10.
+    Rent it today!&rdquo;</p>
+  <p class="why">The model said positive with 99.8% confidence, and the model is right.
+    The reviewer wrote &ldquo;9.5/10&rdquo; in the text and then submitted one star. No
+    model can learn this, and it is counted against us. Cases like this put a hard ceiling
+    on achievable accuracy.</p>
+</div>
+
+<div class="fail">
+  <p class="tag">Contrastive structure</p>
+  <p class="why">Reviews containing <em>but</em>, <em>however</em> or <em>although</em>
+    have a 9.9% error rate against 7.3% for those without. A bag of n-grams has no way to
+    represent that the clause after the pivot usually carries the verdict.</p>
+</div>
+
+<div class="fail">
+  <p class="tag">&ldquo;So bad it's good&rdquo;</p>
+  <p class="why">Reviews mentioning <em>cheesy</em>, <em>campy</em>, <em>guilty pleasure</em>
+    or <em>so bad it</em> fail at 10.9%, the worst of any pattern I tested. Affectionate
+    use of negative vocabulary inverts the usual relationship between words and verdict.</p>
+</div>
+
+<blockquote class="caution">
+  <p><strong>A hypothesis that did not survive.</strong> I expected negated praise
+  (&ldquo;not funny&rdquo;, &ldquo;no redeeming qualities&rdquo;) to be a major failure
+  mode, since it is the textbook example. It is not: those reviews have a
+  <em>7.7%</em> error rate against 9.4% for reviews without them &mdash; better than
+  average. The bigram features evidently handle explicit negation well. I am reporting
+  this because it was my prediction and the data contradicted it.</p>
+</blockquote>
+
+<p>
+  One more honest limitation, visible in the learned weights: alongside sensible features
+  like <em>worst</em>, <em>waste</em>, <em>excellent</em> and <em>superb</em>, the word
+  <strong><em>today</em></strong> ranks among the strongest positive signals. There is no
+  reason for that beyond an artefact of this corpus &mdash; probably phrases like
+  &ldquo;rent it today&rdquo;. It is a reminder that the model learns correlations in
+  <em>this</em> data, not sentiment in general.
+</p>
+
+<figure>
+  <img src="figures/05_top_features.png" alt="Bar charts of the highest-weighted features for each class. Negative: bad, worst, awful, boring, waste. Positive: great, excellent, perfect, wonderful, amazing, today.">
+  <figcaption>
+    The strongest learned weights. Mostly sensible, which is a genuine advantage of a
+    linear model &mdash; you can audit what it learned. <em>today</em> on the positive
+    side is a corpus artefact, not sentiment.
+  </figcaption>
+</figure>
+
+<h3>Where the baseline breaks down, and why</h3>
+
+<figure>
+  <img src="figures/08_accuracy_by_length.png" alt="Accuracy by review length. Logistic regression stays near 90 percent across all lengths; the lexicon rule falls from 76 percent on short reviews to 70.7 percent on long ones.">
+  <figcaption>
+    The learned model holds between 90.1% and 91.5% regardless of length. The lexicon rule
+    decays from 76.0% on short reviews to <strong>70.7%</strong> on reviews over 300 words.
+    Long reviews contain more plot description, so unweighted opinion words accumulate
+    noise &mdash; the rule has no way to tell a word describing the film from a word
+    describing the reviewer's opinion of it.
+  </figcaption>
+</figure>
+
+<h2>Handling bad input</h2>
+
+<p>
+  A classifier that confidently labels an empty string is worse than one that refuses,
+  because it fails silently. The prediction layer validates before scoring, and
+  <strong>raises a specific error rather than guessing</strong>:
+</p>
+
+<table>
+  <thead><tr><th>Input</th><th>Behaviour</th></tr></thead>
+  <tbody>
+    <tr><td>Not a string (<code>None</code>, int, list, bytes)</td><td>Rejected with a type error</td></tr>
+    <tr><td>Empty, whitespace, or markup only</td><td>Rejected after markup stripping</td></tr>
+    <tr><td>Fewer than 3 words</td><td>Rejected &mdash; too little signal</td></tr>
+    <tr><td>Over 200,000 characters</td><td>Rejected before vectorising</td></tr>
+    <tr><td>Non-English text</td><td>Detected by Latin-character share, rejected</td></tr>
+    <tr><td>Gibberish / no known vocabulary</td><td>Rejected rather than scored at the class prior</td></tr>
+    <tr><td>Under 10 words, or low vocabulary overlap</td><td>Scored, but flagged <code>reliable: false</code></td></tr>
+    <tr><td>Confidence below 0.65</td><td>Scored, but flagged for human review</td></tr>
+    <tr><td>One bad item inside a batch</td><td>Isolated &mdash; the rest of the batch still returns</td></tr>
+  </tbody>
+</table>
+
+<p class="note">
+  Getting the non-English case right took a second pass. My first version tokenised on
+  whitespace, so Japanese text &mdash; which is not space-delimited &mdash; came back as
+  &ldquo;input has 1 word&rdquo;. Technically true, actively misleading. It now checks the
+  share of Latin characters first and says what is actually wrong. All of this is covered
+  by 16 tests that run without any third-party packages.
+</p>
+
+<h2>Conclusions</h2>
+
+<blockquote class="verdict">
+  <p><strong>Does the AI approach beat the non-AI approach?</strong> Yes, decisively and
+  significantly: 90.7% against 73.9%, a 16.8-point gain, <em>p</em> &lt; 10<sup>&minus;300</sup>.
+  Put differently, the lexicon rule gets roughly one review in four wrong; the model gets
+  roughly one in eleven wrong. With abstention on the least-confident fifth, that falls to
+  about one in twenty-seven.</p>
+</blockquote>
+
+<p>What I would tell someone deciding whether to deploy this:</p>
+
+<ul>
+  <li><strong>The data budget decides the model.</strong> The learning curve shows naive
+    Bayes winning below roughly 4,000 labelled examples. &ldquo;Which model is best&rdquo;
+    has no answer independent of how much labelling you are willing to pay for.</li>
+  <li><strong>Calibrated probabilities are worth more than raw accuracy.</strong> The
+    abstention result &mdash; 96.3% on 80% of the volume &mdash; is a bigger practical win
+    than the 3.4 points separating the two learned models.</li>
+  <li><strong>Part of the error rate is not the model's fault.</strong> Accuracy collapses
+    specifically at 4 and 7 stars, where the label is a thresholded star rating rather than
+    a reading of the text, and some examples are flatly mislabelled.</li>
+  <li><strong>This is 2011 film reviews.</strong> Nothing here licenses a claim about
+    product reviews, support tickets, or another language. A model trained on IMDB learns
+    IMDB, and <em>today</em> being a top positive feature is the proof.</li>
+</ul>
+
+<h2>Reproducing this</h2>
+
+<p>
+  Everything on this page regenerates from the repository with four commands. Dataset
+  download is scripted; no API keys are involved.
+</p>
+
+<pre><code>python src/download_data.py    # fetch IMDB (~84 MB)
+python src/baseline.py         # tune the non-AI rule on train only
+python src/train.py            # cross-validated model selection
+python src/evaluate.py         # the single held-out test evaluation
+python src/figures.py          # regenerate every figure above
+python tests/run_tests.py      # 16 robustness tests</code></pre>
+
+<p class="note">
+  Fixed random seed (561) throughout, so the numbers reproduce exactly. Full method notes
+  and result JSON are in the
+  <a href="https://github.com/alexandraslopezv/15561-fa26-hw4-alopez10">repository</a>.
+</p>
+
+<footer>
+  <p>
+    <strong>Data:</strong> Maas, A., Daly, R., Pham, P., Huang, D., Ng, A., &amp; Potts, C.
+    (2011). Learning Word Vectors for Sentiment Analysis. <em>ACL</em>.
+    <a href="https://ai.stanford.edu/~amaas/data/sentiment/">Dataset</a>.<br>
+    <strong>Lexicon:</strong> Hu, M., &amp; Liu, B. (2004). Mining and Summarizing Customer
+    Reviews. <em>KDD</em>.<br>
+    <strong>Tools:</strong> scikit-learn, matplotlib. Built with Claude Code for
+    15.561 Digital Revolution, MIT Sloan.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>
