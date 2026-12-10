@@ -444,20 +444,23 @@ hr{border:none; border-top:1px solid var(--border); margin:48px 0}
 </blockquote>
 
 <p>
-  One more honest limitation, visible in the learned weights: alongside sensible features
-  like <em>worst</em>, <em>waste</em>, <em>excellent</em> and <em>superb</em>, the word
-  <strong><em>today</em></strong> ranks among the strongest positive signals. There is no
-  reason for that beyond an artefact of this corpus &mdash; probably phrases like
-  &ldquo;rent it today&rdquo;. It is a reminder that the model learns correlations in
-  <em>this</em> data, not sentiment in general.
+  One oddity is visible in the learned weights: alongside sensible features like
+  <em>worst</em>, <em>waste</em>, <em>excellent</em> and <em>superb</em>, the word
+  <strong><em>today</em></strong> is the 8th strongest positive feature. There is no
+  sentiment reason for that &mdash; it is presumably phrases like &ldquo;rent it
+  today&rdquo;. That raises a fair question about whether the model is learning this
+  corpus rather than sentiment, which I test properly
+  <a href="#generalisation">further down</a>. The short answer turned out to be that
+  <em>today</em> carries a large weight but does almost no work: deleting it changes
+  accuracy by 0.04 points.
 </p>
 
 <figure>
   <img src="figures/05_top_features.png" alt="Bar charts of the highest-weighted features for each class. Negative: bad, worst, awful, boring, waste. Positive: great, excellent, perfect, wonderful, amazing, today.">
   <figcaption>
-    The strongest learned weights. Mostly sensible, which is a genuine advantage of a
-    linear model &mdash; you can audit what it learned. <em>today</em> on the positive
-    side is a corpus artefact, not sentiment.
+    The strongest learned weights. Being able to audit this at all is a genuine advantage
+    of a linear model. Every one of the top 12 unigrams is a recognised sentiment word;
+    <em>today</em>, at rank 8 on the positive side, is the first that is not.
   </figcaption>
 </figure>
 
@@ -565,6 +568,111 @@ hr{border:none; border-top:1px solid var(--border); margin:48px 0}
   difficulty level tested.
 </p>
 
+<h2 id="generalisation">Is it learning sentiment, or learning IMDB?</h2>
+
+<p class="lede">
+  <em>today</em> being a top-ten positive feature is the kind of thing that should make
+  you suspicious. If the model is leaning on quirks of this corpus, then its accuracy is
+  partly borrowed against data it will never see again, and it would fall apart on
+  reviews from anywhere else. I tested that rather than assuming either way.
+</p>
+
+<p>
+  Deciding by eye which features &ldquo;look spurious&rdquo; is not reproducible, so I used
+  two outside references instead. The first is the <strong>Hu &amp; Liu sentiment
+  lexicon</strong> &mdash; the same 6,789-word list the non-AI baseline already uses &mdash;
+  as a definition of genuine sentiment vocabulary. A heavily weighted feature missing from
+  it is a candidate artefact. The second is a genuinely <strong>out-of-domain test set</strong>:
+  the Rotten Tomatoes polarity data (Pang &amp; Lee, 2005), 10,662 critic sentences from a
+  different site, in a different register, averaging 21 words against IMDB's 226. The model
+  never sees it in training.
+</p>
+
+<h3>The top of the model is not artefacts</h3>
+
+<p>
+  Every one of the <strong>top 12 unigrams is a recognised sentiment word</strong> &mdash;
+  <em>bad</em>, <em>worst</em>, <em>great</em>, <em>awful</em>, <em>excellent</em>,
+  <em>boring</em>, and so on. <em>today</em> is the first exception, at rank 8 among
+  positive features and rank 26 of 44,698 overall.
+</p>
+
+<p>
+  And it barely matters. Retraining with <em>today</em> removed moves in-domain accuracy
+  from 90.67% to 90.63% and out-of-domain accuracy from 74.77% to 74.82% &mdash; both
+  changes smaller than noise. <strong>A large weight is not the same as doing a lot of
+  work.</strong> In a model with 436,550 correlated features, a strong coefficient can sit
+  on a feature whose evidence is fully duplicated elsewhere. I had cited <em>today</em> on
+  this page as evidence the model learned artefacts; the ablation shows that was the wrong
+  inference to draw from a coefficient plot.
+</p>
+
+<h3>Removing suspected artefacts buys nothing</h3>
+
+<figure>
+  <img src="figures/10_generalization.png" alt="In-domain and out-of-domain accuracy for five model variants and the lexicon rule. Both scores fall together as more non-lexicon features are removed.">
+  <figcaption>
+    Stripping out non-sentiment vocabulary lowers in-domain <em>and</em> out-of-domain
+    accuracy together. The gap between the two bars &mdash; the thing that would shrink if
+    artefacts were hurting generalisation &mdash; stays essentially fixed.
+  </figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr><th>Model variant</th><th>IMDB</th><th>Rotten Tomatoes</th><th>Transfer gap</th></tr>
+  </thead>
+  <tbody>
+    <tr class="best"><td>Full model</td><td>90.67%</td><td>74.77%</td><td>15.90</td></tr>
+    <tr><td>Minus <em>today</em></td><td>90.63%</td><td>74.82%</td><td>15.81</td></tr>
+    <tr><td>Minus top 100 non-lexicon words</td><td>89.37%</td><td>73.38%</td><td>15.98</td></tr>
+    <tr><td>Minus top 1,000 non-lexicon words</td><td>87.74%</td><td>71.36%</td><td>16.38</td></tr>
+    <tr><td>Sentiment-lexicon words only</td><td>84.06%</td><td>67.58%</td><td>16.48</td></tr>
+    <tr><td>Lexicon rule (non-AI)</td><td>73.85%</td><td>59.61%</td><td>14.25</td></tr>
+  </tbody>
+</table>
+
+<p>
+  This is the direct answer to the question. If the model were trading generalisation for
+  in-domain accuracy, deleting the suspect features would cost IMDB points and
+  <em>recover</em> Rotten Tomatoes points. That is not what happens. The transfer gap is
+  15.90 points for the full model and 16.48 for the most aggressively stripped one &mdash;
+  it gets marginally <em>worse</em>, not better. The non-lexicon features are carrying real
+  signal that transfers; a published sentiment lexicon simply has gaps that a model trained
+  on actual reviews fills in.
+</p>
+
+<blockquote class="verdict">
+  <p><strong>So: no, we are not sacrificing generalisability for accuracy.</strong> The
+  features that look like artefacts are either inert (<em>today</em>) or genuinely useful
+  out of domain. Forcing the model to use only &ldquo;respectable&rdquo; sentiment words
+  costs 6.6 points in domain and 7.2 points out of it.</p>
+</blockquote>
+
+<h3>But there is a real generalisation limit, and it is bigger</h3>
+
+<p>
+  The honest headline from this experiment is not about artefacts at all. It is that
+  accuracy falls from <strong>90.7% to 74.8%</strong> when the model meets reviews from a
+  different source. That is a 16-point drop, far larger than anything the ablations moved.
+</p>
+
+<p>
+  It is not a vocabulary problem: matched features per word are nearly identical on the two
+  corpora (1.316 against 1.308). It is not simply that the sentences are short, either
+  &mdash; on IMDB's own shortest reviews the model scores 91.5%. It is genuine domain shift.
+  Critic one-liners are written differently from amateur reviews: more compressed, more
+  ironic, more reliant on allusion, and with the verdict often implied rather than stated.
+</p>
+
+<p>
+  Two things are worth noting alongside that. The non-AI rule transfers <em>worse</em>
+  (73.9% &rarr; 59.6%), so the model's advantage survives the move &mdash; 15.2 points out
+  of domain against 16.8 in domain. And 74.8% on unseen-domain data is still far above the
+  50% chance baseline, so the model did learn something real about sentiment. It just
+  learned it in an IMDB accent.
+</p>
+
 <h2>Handling bad input</h2>
 
 <p>
@@ -622,9 +730,11 @@ hr{border:none; border-top:1px solid var(--border); margin:48px 0}
     neutral reviews by construction. On the most ambiguous reviews available the model scores
     about 81%, and a realistic mix projects to roughly 90% &mdash; with a pessimistic floor
     near 80% if truly neutral reviews are harder than the 4/7-star band.</li>
-  <li><strong>This is 2011 film reviews.</strong> Nothing here licenses a claim about
-    product reviews, support tickets, or another language. A model trained on IMDB learns
-    IMDB, and <em>today</em> being a top positive feature is the proof.</li>
+  <li><strong>It transfers, but it pays for it.</strong> On Rotten Tomatoes critic
+    sentences the model scores 74.8% against 90.7% at home &mdash; well above chance, and
+    still 15.2 points ahead of the non-AI rule, but a 16-point fall. Expect a drop of that
+    order on any new source, and nothing here licenses a claim about product reviews,
+    support tickets, or another language.</li>
 </ul>
 
 <h2>Reproducing this</h2>

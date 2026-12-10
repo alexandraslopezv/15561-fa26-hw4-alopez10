@@ -1,0 +1,50 @@
+{
+  "top_unigram_artefacts": [
+    "nothing",
+    "no"
+  ],
+  "non_lexicon_weight_share": 0.8196270034143939,
+  "ablations": [
+    {
+      "variant": "full model",
+      "imdb": 0.90668,
+      "rt": 0.7476836686944315,
+      "transfer_drop": 0.15899633130556856,
+      "n_features": 436550
+    },
+    {
+      "variant": "minus 'today'",
+      "imdb": 0.90628,
+      "rt": 0.7481516144127281,
+      "transfer_drop": 0.15812838558727182,
+      "n_features": 436372
+    },
+    {
+      "variant": "minus top 100 non-lexicon words",
+      "imdb": 0.89368,
+      "rt": 0.7338324754328498,
+      "transfer_drop": 0.15984752456715023,
+      "n_features": 416039
+    },
+    {
+      "variant": "minus top 1000 non-lexicon words",
+      "imdb": 0.8774,
+      "rt": 0.7136172204024334,
+      "transfer_drop": 0.1637827795975666,
+      "n_features": 326473
+    },
+    {
+      "variant": "sentiment-lexicon words ONLY",
+      "imdb": 0.8406,
+      "rt": 0.6758072063640618,
+      "transfer_drop": 0.16479279363593824,
+      "n_features": 6786
+    }
+  ],
+  "lexicon_rule": {
+    "imdb": 0.73852,
+    "rt": 0.5960692559663079,
+    "transfer_drop": 0.14245074403369207
+  },
+  "rt_n": 10685
+}

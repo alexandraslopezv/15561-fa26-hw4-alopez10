@@ -265,6 +265,39 @@ def fig_difficulty(amb):
     _save(fig, "09_difficulty_bands.png")
 
 
+def fig_generalization(gen):
+    """In-domain vs out-of-domain accuracy for each ablation."""
+    rows = list(gen["ablations"])
+    rows.append({"variant": "lexicon rule (non-AI)",
+                 "imdb": gen["lexicon_rule"]["imdb"],
+                 "rt": gen["lexicon_rule"]["rt"]})
+    labels = [r["variant"].replace(" non-lexicon words", "\nnon-lexicon words")
+                          .replace("sentiment-lexicon words ONLY",
+                                   "sentiment words\nONLY")
+                          .replace(" (non-AI)", "\n(non-AI)") for r in rows]
+    x = np.arange(len(rows))
+    fig, ax = plt.subplots(figsize=(9.2, 4.8))
+    ax.bar(x - 0.19, [r["imdb"] * 100 for r in rows], 0.38,
+           label="IMDB (in-domain)", color=POS)
+    ax.bar(x + 0.19, [r["rt"] * 100 for r in rows], 0.38,
+           label="Rotten Tomatoes (out-of-domain)", color=ALT)
+    for i, r in enumerate(rows):
+        ax.text(i - 0.19, r["imdb"] * 100 + 1.1, f"{r['imdb']*100:.1f}",
+                ha="center", fontsize=8.5)
+        ax.text(i + 0.19, r["rt"] * 100 + 1.1, f"{r['rt']*100:.1f}",
+                ha="center", fontsize=8.5)
+    ax.axhline(50, color=MUTED, linestyle=":", linewidth=1.1)
+    ax.text(len(rows) - 0.5, 51.3, "chance", color=MUTED, fontsize=8.5, ha="right")
+    ax.set_ylim(0, 108)
+    ax.set_ylabel("Accuracy (%)")
+    ax.set_xticks(x, labels=labels, fontsize=8.5)
+    ax.set_title("Removing suspected artefacts lowers BOTH scores - "
+                 "it buys no generalisation")
+    ax.legend(frameon=False, fontsize=9, loc="lower left")
+    _grid(ax)
+    _save(fig, "10_generalization.png")
+
+
 def main() -> None:
     results = json.loads((RESULTS_DIR / "test_results.json").read_text())
     curves = json.loads((RESULTS_DIR / "roc_curves.json").read_text())
@@ -283,6 +316,9 @@ def main() -> None:
     amb_path = RESULTS_DIR / "ambiguity_analysis.json"
     if amb_path.exists():
         fig_difficulty(json.loads(amb_path.read_text()))
+    gen_path = RESULTS_DIR / "generalization_analysis.json"
+    if gen_path.exists():
+        fig_generalization(json.loads(gen_path.read_text()))
     print("Done.")
 
 

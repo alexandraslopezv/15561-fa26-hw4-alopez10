@@ -26,6 +26,14 @@ pessimistic floor near 80% if genuinely neutral reviews are harder than the 4/7-
 The advantage over the non-AI baseline holds at every difficulty level (15.0–20.3 points).
 See `src/ambiguity_analysis.py`.
 
+**Out-of-domain generalisation.** Tested against the Rotten Tomatoes polarity dataset
+(Pang & Lee 2005; 10,662 critic sentences, never seen in training): accuracy falls to
+**74.77%**, a 16-point drop, still 15.2 points ahead of the non-AI rule. Ablations show
+this is NOT caused by corpus-specific features — removing suspected artefacts lowers
+in-domain and out-of-domain accuracy together and slightly widens the transfer gap.
+Notably `today`, the 8th strongest positive feature, is inert: deleting it moves accuracy
+by 0.04 points. See `src/generalization_analysis.py`.
+
 ## Method in one paragraph
 
 Input is one English film review as a string; output is a label plus a calibrated
@@ -49,6 +57,7 @@ python src/train.py            # cross-validated model selection  (~2 min)
 python src/evaluate.py         # the single held-out test evaluation
 python src/error_analysis.py   # error breakdown by star rating and pattern
 python src/ambiguity_analysis.py  # is the benchmark too easy? boundary + mixture analysis
+python src/generalization_analysis.py  # artefact ablations + out-of-domain transfer test
 python src/figures.py          # regenerate every figure on the webpage
 python tests/run_tests.py      # 16 robustness tests (no pytest required)
 ```
@@ -76,6 +85,7 @@ echo "a dull, lifeless mess" | python src/predict.py -
 | `07_accuracy_by_star.png` | `src/figures.py` | `results/error_analysis.json` |
 | `08_accuracy_by_length.png` | `src/figures.py` | `results/test_results.json` |
 | `09_difficulty_bands.png` | `src/figures.py` | `results/ambiguity_analysis.json` |
+| `10_generalization.png` | `src/figures.py` | `results/generalization_analysis.json` |
 
 ## Layout
 
@@ -89,6 +99,7 @@ src/
   evaluate.py        the single held-out evaluation + McNemar significance
   error_analysis.py  accuracy by star rating, error patterns, confident errors
   ambiguity_analysis.py  tests whether excluding 5-6 star reviews inflates the headline
+  generalization_analysis.py  artefact ablations + Rotten Tomatoes transfer test
   predict.py         prediction API with input validation
   figures.py         all webpage figures
 tests/
@@ -117,6 +128,13 @@ rating (1–4 → negative, 7–10 → positive, the 5–6 band discarded), so t
 for the text's sentiment and some examples are genuinely mislabelled; and no film appears
 in both halves, which rules out title-memorisation leakage.
 
+**Rotten Tomatoes polarity dataset v1.0** — 5,331 positive and 5,331 negative critic
+sentences, used only as a held-out out-of-domain test set. Downloaded by
+`src/download_data.py` from <https://www.cs.cornell.edu/people/pabo/movie-review-data/>.
+
+> Pang, B., & Lee, L. (2005). Seeing stars: Exploiting class relationships for sentiment
+> categorization with respect to rating scales. *Proceedings of ACL 2005.*
+
 **Hu & Liu opinion lexicon** — 2,006 positive and 4,783 negative English opinion words,
 vendored in `lexicon/` so the baseline reproduces without a network call.
 
@@ -132,7 +150,11 @@ vendored in `lexicon/` so the baseline reproduces without a network call.
   measuring it properly would require hand-labelling neutral reviews.
 - Some test examples are mislabelled at source (a 1-star review whose text reads
   "I give it 9.5/10"), placing a ceiling on achievable accuracy.
-- `today` ranks among the strongest positive features — a corpus artefact, not sentiment.
-  The model learns correlations in this dataset, not sentiment in general.
+- `today` is the 8th strongest positive feature, which looks like a corpus artefact — but
+  ablation shows it is inert (removing it moves accuracy 0.04 points). A large coefficient
+  is not the same as a load-bearing feature.
+- Accuracy falls to 74.8% on out-of-domain reviews (Rotten Tomatoes critic sentences).
+  This is domain shift, not artefact contamination: it is not explained by vocabulary
+  coverage (1.316 vs 1.308 matched features per word) or by sentence length.
 - English-only, and trained on 2011 film reviews. Nothing here transfers automatically to
   product reviews, support tickets, or another language.
