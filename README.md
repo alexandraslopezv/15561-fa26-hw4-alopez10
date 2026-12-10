@@ -17,6 +17,15 @@ All figures are on the 25,000-review official test split, which was loaded exact
 after every modelling decision was frozen. McNemar's test: logistic regression vs.
 lexicon *p* < 1e-300; vs. Naive Bayes *p* ≈ 9e-71.
 
+**Important caveat on the headline number.** The labelled splits exclude reviews rated
+5 and 6, so 90.67% is accuracy on a deliberately polarised sample, not a forecast of
+real-world performance. On the most ambiguous labelled reviews (4 and 7 stars) the model
+scores **80.6%**. Decomposing the unlabelled set's confidence distribution estimates a
+realistic mix at ~22% boundary-like reviews, projecting **~90.4%** overall, with a
+pessimistic floor near 80% if genuinely neutral reviews are harder than the 4/7-star band.
+The advantage over the non-AI baseline holds at every difficulty level (15.0–20.3 points).
+See `src/ambiguity_analysis.py`.
+
 ## Method in one paragraph
 
 Input is one English film review as a string; output is a label plus a calibrated
@@ -39,6 +48,7 @@ python src/baseline.py         # tune the non-AI rule on the training half
 python src/train.py            # cross-validated model selection  (~2 min)
 python src/evaluate.py         # the single held-out test evaluation
 python src/error_analysis.py   # error breakdown by star rating and pattern
+python src/ambiguity_analysis.py  # is the benchmark too easy? boundary + mixture analysis
 python src/figures.py          # regenerate every figure on the webpage
 python tests/run_tests.py      # 16 robustness tests (no pytest required)
 ```
@@ -65,6 +75,7 @@ echo "a dull, lifeless mess" | python src/predict.py -
 | `06_confidence_coverage.png` | `src/figures.py` | `results/test_results.json` |
 | `07_accuracy_by_star.png` | `src/figures.py` | `results/error_analysis.json` |
 | `08_accuracy_by_length.png` | `src/figures.py` | `results/test_results.json` |
+| `09_difficulty_bands.png` | `src/figures.py` | `results/ambiguity_analysis.json` |
 
 ## Layout
 
@@ -77,6 +88,7 @@ src/
   train.py           cross-validated model selection (training half only)
   evaluate.py        the single held-out evaluation + McNemar significance
   error_analysis.py  accuracy by star rating, error patterns, confident errors
+  ambiguity_analysis.py  tests whether excluding 5-6 star reviews inflates the headline
   predict.py         prediction API with input validation
   figures.py         all webpage figures
 tests/
@@ -115,6 +127,9 @@ vendored in `lexicon/` so the baseline reproduces without a network call.
 
 - Accuracy drops to 80% on 4-star and 82% on 7-star reviews — the errors concentrate at
   the threshold the dataset's labelling scheme imposed, not uniformly.
+- The benchmark excludes neutral (5-6 star) reviews entirely, so the headline overstates
+  performance on a realistic review stream. Quantified in `src/ambiguity_analysis.py`;
+  measuring it properly would require hand-labelling neutral reviews.
 - Some test examples are mislabelled at source (a 1-star review whose text reads
   "I give it 9.5/10"), placing a ceiling on achievable accuracy.
 - `today` ranks among the strongest positive features — a corpus artefact, not sentiment.

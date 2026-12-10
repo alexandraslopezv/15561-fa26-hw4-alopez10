@@ -474,6 +474,97 @@ hr{border:none; border-top:1px solid var(--border); margin:48px 0}
   </figcaption>
 </figure>
 
+<h2>Is the benchmark too easy?</h2>
+
+<p class="lede">
+  Everything above is measured on a sample that excludes neutral reviews. The
+  dataset's own README says so directly: reviews rated 5 and 6 out of 10 were
+  thrown away, and only 1&ndash;4 and 7&ndash;10 were kept. That means the
+  90.7% was earned on a deliberately polarised test set, and a real review
+  stream contains the middle. So I went back and tested whether the headline
+  number is flattering itself.
+</p>
+
+<p>
+  The honest obstacle is that <em>no</em> labelled 5- or 6-star reviews exist in
+  this dataset to test on. The only part of aclImdb containing them is the
+  50,000-review unlabelled set, where every rating is withheld. So I attacked
+  the question three ways that do not need those labels.
+</p>
+
+<h3>1. The hardest reviews that do carry labels</h3>
+
+<p>
+  4-star and 7-star reviews sit directly against the excluded gap. They are the
+  closest available stand-in for a lukewarm review, and they are labelled.
+</p>
+
+<figure>
+  <img src="figures/09_difficulty_bands.png" alt="Accuracy by difficulty band. Model: 95 percent on extremes falling to 81 percent at the boundary. Rule: 80 percent falling to 66 percent. The AI advantage stays between 15 and 20 points across all bands.">
+  <figcaption>
+    Accuracy on 4- and 7-star reviews is <strong>80.6%</strong> &mdash; a full
+    10 points below the pooled headline. The concern is real: pooling
+    easy and hard reviews hides a large spread.
+  </figcaption>
+</figure>
+
+<h3>2. But the comparison survives it</h3>
+
+<p>
+  The more important question is whether the <em>conclusion</em> &mdash; that the
+  learned model beats the non-AI rule &mdash; depends on the easy cases. It does
+  not. The model's advantage is <strong>15.3 points on the most extreme reviews
+  and 15.0 points on the hardest ones</strong>, and it peaks at 20.3 points in
+  the middle. The rule degrades just as steeply (79.6% &rarr; 65.6%), so the
+  learned model's edge is at its widest exactly where the problem gets hard.
+  Whatever the right headline number is, the comparison it supports is robust.
+</p>
+
+<h3>3. Estimating what a realistic mix would score</h3>
+
+<p>
+  The model is measurably less confident on boundary reviews (mean confidence
+  0.636, against 0.782 elsewhere), which means its confidence carries a usable
+  signal of ambiguity. That lets the unlabelled set be decomposed: treating its
+  confidence distribution as a mixture of the labelled boundary and
+  non-boundary distributions estimates how much of a realistic stream is
+  boundary-like.
+</p>
+
+<p>
+  The answer is <strong>roughly 22%</strong> (bootstrap 95% interval 18.9% to
+  24.5%; 20.5&ndash;23.7% across histogram binnings). Applying the measured
+  per-band accuracies gives a projected <strong>90.4%</strong> on a realistic
+  mix, against the 90.7% headline.
+</p>
+
+<blockquote class="verdict">
+  <p><strong>Why the inflation is smaller than it looks.</strong> The test set
+  already contains 19.8% near-boundary reviews &mdash; the 4- and 7-star band was
+  never excluded. Only the 5&ndash;6 sliver is missing, which moves the hard
+  share from about 20% to about 22%. A 2-point shift in composition moves
+  overall accuracy by about 0.3 points, not by ten.</p>
+</blockquote>
+
+<blockquote class="caution">
+  <p><strong>Where this estimate could still be wrong.</strong> It assumes
+  genuinely neutral reviews behave like 4- and 7-star ones. They may well be
+  harder. If a real stream were 30% neutral <em>and</em> the model scored only
+  65% there, overall accuracy would fall to about 83%; at 40% neutral it would
+  fall to about 80%. Those are the pessimistic bounds, and nothing in this
+  dataset can rule them out &mdash; measuring it properly needs labelled neutral
+  reviews, which would mean hand-labelling a sample.</p>
+</blockquote>
+
+<p>
+  <strong>What I changed as a result.</strong> I no longer describe 90.7% as
+  real-world performance. It is accuracy on a polarised benchmark. The defensible
+  claims are that performance on ambiguous reviews is about 81%, that a realistic
+  mix projects to around 90% under stated assumptions with a pessimistic floor
+  near 80%, and that the advantage over the non-AI baseline holds at every
+  difficulty level tested.
+</p>
+
 <h2>Handling bad input</h2>
 
 <p>
@@ -510,9 +601,9 @@ hr{border:none; border-top:1px solid var(--border); margin:48px 0}
 <blockquote class="verdict">
   <p><strong>Does the AI approach beat the non-AI approach?</strong> Yes, decisively and
   significantly: 90.7% against 73.9%, a 16.8-point gain, <em>p</em> &lt; 10<sup>&minus;300</sup>.
-  Put differently, the lexicon rule gets roughly one review in four wrong; the model gets
-  roughly one in eleven wrong. With abstention on the least-confident fifth, that falls to
-  about one in twenty-seven.</p>
+  More importantly, that advantage holds at <em>every</em> difficulty level &mdash; 15.3 points
+  on the most clear-cut reviews, 15.0 on the most ambiguous, peaking at 20.3 in between. The
+  benchmark is easier than reality, but the comparison it supports does not depend on that.</p>
 </blockquote>
 
 <p>What I would tell someone deciding whether to deploy this:</p>
@@ -527,6 +618,10 @@ hr{border:none; border-top:1px solid var(--border); margin:48px 0}
   <li><strong>Part of the error rate is not the model's fault.</strong> Accuracy collapses
     specifically at 4 and 7 stars, where the label is a thresholded star rating rather than
     a reading of the text, and some examples are flatly mislabelled.</li>
+  <li><strong>90.7% is a benchmark number, not a forecast.</strong> The test set excludes
+    neutral reviews by construction. On the most ambiguous reviews available the model scores
+    about 81%, and a realistic mix projects to roughly 90% &mdash; with a pessimistic floor
+    near 80% if truly neutral reviews are harder than the 4/7-star band.</li>
   <li><strong>This is 2011 film reviews.</strong> Nothing here licenses a claim about
     product reviews, support tickets, or another language. A model trained on IMDB learns
     IMDB, and <em>today</em> being a top positive feature is the proof.</li>

@@ -1,0 +1,112 @@
+{
+  "bands": [
+    {
+      "band": "extreme (1 & 10 stars)",
+      "n": 10021,
+      "model_accuracy": 0.9489072946811695,
+      "lexicon_accuracy": 0.7963277118052091,
+      "gap": 0.1525795828759604,
+      "mean_confidence": 0.8191543705979539
+    },
+    {
+      "band": "strong (2 & 9 stars)",
+      "n": 4646,
+      "model_accuracy": 0.9313387860525183,
+      "lexicon_accuracy": 0.7503228583727938,
+      "gap": 0.18101592767972452,
+      "mean_confidence": 0.7756466459061764
+    },
+    {
+      "band": "moderate (3 & 8 stars)",
+      "n": 5391,
+      "model_accuracy": 0.8996475607493971,
+      "lexicon_accuracy": 0.6969022444815434,
+      "gap": 0.20274531626785375,
+      "mean_confidence": 0.7199210418409764
+    },
+    {
+      "band": "boundary (4 & 7 stars)",
+      "n": 4942,
+      "model_accuracy": 0.8055443140428976,
+      "lexicon_accuracy": 0.6556050182112505,
+      "gap": 0.1499392958316471,
+      "mean_confidence": 0.6360975750756857
+    }
+  ],
+  "conclusion_survives": true,
+  "gap_extreme": 0.1525795828759604,
+  "gap_boundary": 0.1499392958316471,
+  "confidence_shift": {
+    "test_mean": 0.7534835526892373,
+    "unsup_mean": 0.7506894274647836,
+    "n_unsup": 50000,
+    "thresholds": [
+      {
+        "threshold": 0.65,
+        "test_share": 0.27588,
+        "unsup_share": 0.27854,
+        "relative_increase": 0.0096418732782369
+      },
+      {
+        "threshold": 0.5,
+        "test_share": 0.18932,
+        "unsup_share": 0.19066,
+        "relative_increase": 0.007077963236847707
+      },
+      {
+        "threshold": 0.3,
+        "test_share": 0.10228,
+        "unsup_share": 0.10598,
+        "relative_increase": 0.03617520531873298
+      }
+    ]
+  },
+  "sensitivity": [
+    {
+      "neutral_share": 0.1,
+      "projected": {
+        "0.806": 0.8965664314042898,
+        "0.750": 0.8910120000000001,
+        "0.700": 0.886012,
+        "0.650": 0.8810120000000001
+      }
+    },
+    {
+      "neutral_share": 0.2,
+      "projected": {
+        "0.806": 0.8864528628085796,
+        "0.750": 0.8753440000000001,
+        "0.700": 0.8653440000000001,
+        "0.650": 0.8553440000000001
+      }
+    },
+    {
+      "neutral_share": 0.3,
+      "projected": {
+        "0.806": 0.8763392942128693,
+        "0.750": 0.859676,
+        "0.700": 0.844676,
+        "0.650": 0.8296760000000001
+      }
+    },
+    {
+      "neutral_share": 0.4,
+      "projected": {
+        "0.806": 0.866225725617159,
+        "0.750": 0.8440080000000001,
+        "0.700": 0.8240080000000001,
+        "0.650": 0.8040080000000001
+      }
+    }
+  ],
+  "headline_accuracy": 0.90668,
+  "mixture": {
+    "boundary_like_share": 0.221,
+    "accuracy_boundary": 0.8055443140428976,
+    "accuracy_non_boundary": 0.9315983647422474,
+    "projected_realistic_accuracy": 0.9037404195376911,
+    "headline_accuracy": 0.90668,
+    "confidence_boundary": 0.6360975750756857,
+    "confidence_non_boundary": 0.7824057533755556
+  }
+}

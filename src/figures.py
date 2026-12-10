@@ -225,6 +225,46 @@ def fig_by_length(results):
     _save(fig, "08_accuracy_by_length.png")
 
 
+def fig_difficulty(amb):
+    """Accuracy by how polarised the review is -- the benchmark-difficulty check."""
+    rows = amb["bands"]
+    labels = [r["band"].split(" (")[0] for r in rows]
+    sub = [r["band"].split("(")[1].rstrip(")") for r in rows]
+    x = np.arange(len(rows))
+    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(7.6, 6.4),
+                                  gridspec_kw={"height_ratios": [2.4, 1]},
+                                  sharex=True)
+
+    ax.bar(x - 0.19, [r["model_accuracy"] * 100 for r in rows], 0.38,
+           label="Logistic regression", color=POS)
+    ax.bar(x + 0.19, [r["lexicon_accuracy"] * 100 for r in rows], 0.38,
+           label="Lexicon rule", color=BASE)
+    head = amb["headline_accuracy"] * 100
+    ax.axhline(head, color=MUTED, linestyle=":", linewidth=1.3)
+    ax.text(0.99, head + 1.5, f"headline, all reviews pooled: {head:.1f}%",
+            transform=ax.get_yaxis_transform(), ha="right", fontsize=9, color=MUTED)
+    for i, r in enumerate(rows):
+        ax.text(i - 0.19, r["model_accuracy"] * 100 + 1.2,
+                f"{r['model_accuracy']*100:.0f}", ha="center", fontsize=9)
+        ax.text(i + 0.19, r["lexicon_accuracy"] * 100 + 1.2,
+                f"{r['lexicon_accuracy']*100:.0f}", ha="center", fontsize=9)
+    ax.set_ylim(0, 112)
+    ax.set_ylabel("Accuracy (%)")
+    ax.set_title("Accuracy falls on ambiguous reviews - but the gap does not close")
+    ax.legend(frameon=False, fontsize=9, loc="lower left")
+    _grid(ax)
+
+    gaps = [(r["model_accuracy"] - r["lexicon_accuracy"]) * 100 for r in rows]
+    ax2.plot(x, gaps, "o-", color=ALT, linewidth=2)
+    for i, g in enumerate(gaps):
+        ax2.text(i, g + 1.1, f"+{g:.1f}", ha="center", fontsize=9, color=ALT)
+    ax2.set_ylim(0, max(gaps) + 7)
+    ax2.set_ylabel("AI advantage\n(points)")
+    ax2.set_xticks(x, labels=[f"{a}\n{b}" for a, b in zip(labels, sub)])
+    _grid(ax2)
+    _save(fig, "09_difficulty_bands.png")
+
+
 def main() -> None:
     results = json.loads((RESULTS_DIR / "test_results.json").read_text())
     curves = json.loads((RESULTS_DIR / "roc_curves.json").read_text())
@@ -240,6 +280,9 @@ def main() -> None:
     fig_confidence(results)
     fig_by_star(errors)
     fig_by_length(results)
+    amb_path = RESULTS_DIR / "ambiguity_analysis.json"
+    if amb_path.exists():
+        fig_difficulty(json.loads(amb_path.read_text()))
     print("Done.")
 
 
